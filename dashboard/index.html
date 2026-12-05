@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: what each pre-token protocol's launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-left">
+    <p class="eyebrow">Token Radar · make.fun</p>
+    <h1>What the launch would be worth</h1>
+    <p class="dek" id="dek">A ranked board of every protocol that records no token, priced from the market's own multiples.</p>
+  </div>
+  <dl class="mast-facts" id="facts" aria-label="Snapshot facts"></dl>
+</header>
+
+<main id="app" aria-busy="true">
+  <section class="controls" aria-label="Board filters">
+    <label class="field"><span>Search</span><input id="q" type="search" placeholder="protocol, chain, category" autocomplete="off"></label>
+    <label class="field"><span>Category</span><select id="category"></select></label>
+    <label class="field"><span>Chain</span><select id="chain"></select></label>
+    <label class="field"><span>TVL floor</span><select id="floor">
+      <option value="0">any</option>
+      <option value="10000000">$10M</option>
+      <option value="50000000">$50M</option>
+      <option value="250000000">$250M</option>
+      <option value="1000000000">$1B</option>
+    </select></label>
+    <label class="field wrap"><span>Watchlist only</span><input id="watch" type="checkbox"></label>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </section>
+
+  <div class="board-head">
+    <h2 id="board-title">The board</h2>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num" scope="col">#</th>
+          <th scope="col"><button class="sort" data-key="name" type="button">Protocol</button></th>
+          <th scope="col"><button class="sort" data-key="category" type="button">Category</button></th>
+          <th scope="col">Chain</th>
+          <th class="num" scope="col"><button class="sort" data-key="tvl" type="button">TVL</button></th>
+          <th class="num" scope="col"><button class="sort" data-key="change" type="button">7d</button></th>
+          <th class="num" scope="col">Category multiple</th>
+          <th class="num" scope="col"><button class="sort" data-key="implied" type="button">Implied value</button></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="legend" id="legend">Rank 1 is the protocol whose launch would be worth the most. The line under each multiple is the peer count its category median was read from, so a reader can see which prices rest on evidence and which rest on the market median alone.</p>
+
+  <section class="panel model" aria-labelledby="model-title">
+    <h2 id="model-title">The model, in five steps</h2>
+    <p class="note">Every multiple on the board is measured from this snapshot, not assumed: median market cap over TVL of the protocols that already trade, by category.</p>
+    <ol class="steps" id="model-steps"></ol>
+  </section>
+
+  <section class="panel split">
+    <div>
+      <h2>The category book</h2>
+      <p class="note">Every multiple the model uses comes from a peer set in this snapshot: the median market cap divided by TVL of the protocols in that category that already trade, pulled toward the market's median by how few peers the category has.</p>
+      <table class="peers" id="categories">
+        <thead><tr><th scope="col">Category</th><th class="num" scope="col">Peers</th><th class="num" scope="col">Median</th><th class="num" scope="col">Weight</th><th class="num" scope="col">Used</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Benched, and why</h2>
+      <p class="note" id="bench-note">A protocol that records no token but is a wrapped, staked or bridged product of a token that trades, or a venue's own product, is not a launch: its value belongs to the token it wraps.</p>
+      <ul class="bench" id="bench"></ul>
+      <h2 class="live-title">Already trading</h2>
+      <p class="note">The market's own figures for the largest protocols that carry a token, so the board's multiples can be read against them.</p>
+      <table class="peers" id="live">
+        <thead><tr><th scope="col">Protocol</th><th class="num" scope="col">TVL</th><th class="num" scope="col">Mcap</th><th class="num" scope="col">Multiple</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <div class="drawer-card" role="dialog" aria-modal="false" aria-labelledby="drawer-name">
+    <button class="close" id="drawer-close" type="button" aria-label="Close the detail view">Close</button>
+    <p class="eyebrow" id="drawer-rank"></p>
+    <h2 id="drawer-name"></h2>
+    <p class="drawer-sub" id="drawer-sub"></p>
+    <div class="drawer-value">
+      <p class="value-label">Implied launch value</p>
+      <p class="value" id="drawer-value"></p>
+      <p class="value-note" id="drawer-value-note"></p>
+    </div>
+    <table class="sum" id="drawer-sum"></table>
+    <p class="records" id="drawer-rec"></p>
+    <h3>The arithmetic</h3>
+    <ol class="arithmetic" id="drawer-arith"></ol>
+    <h3>Farm it</h3>
+    <ol class="farm" id="drawer-farm"></ol>
+    <p class="caveat">These are steps, not advice: a launch may never come, and a position can lose money. Nothing here is a promise of a token or a price.</p>
+  </div>
+</aside>
+
+<footer class="foot">
+  <p id="foot-snapshot"></p>
+  <p>Board figures are the entry's own estimate, ranked by the peer-multiple model; they are not make.fun's and not the market's. A protocol that records no token may still have one its record does not carry.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
